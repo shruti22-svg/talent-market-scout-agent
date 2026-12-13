@@ -1,5 +1,9 @@
 # 🔎 Talent Market Scout Agent
 
+[![Live App](https://img.shields.io/badge/Live%20Demo-Streamlit%20Cloud-FF4B4B?logo=streamlit&logoColor=white)](https://shruti22-talent-market-scout.streamlit.app/)
+
+**Live deployment:** https://shruti22-talent-market-scout.streamlit.app/
+
 A human-in-the-loop AI agent, built with **LangGraph** and **LangChain**, that turns a hiring request
 (e.g. *"Data Analyst, Bangalore"* or *"Engineer, Texas"*) into an evidence-backed talent market brief:
 how many jobs are open, what they pay, which skills employers want, and how hard the role will be to hire.
@@ -169,6 +173,8 @@ whether each search was cached, and its retrieval time.
 - The **API usage monitor** tab shows requests, failures, average latency, tokens, cache hits/misses, fallbacks and remaining *internal* allowance per provider. These are our own counters, not official provider quotas.
 
 ## Deploy (Streamlit Community Cloud, free)
+
+**Live deployment:** https://shruti22-talent-market-scout.streamlit.app/
 
 1. Push this repository to a **public** GitHub repo (without `.env`).
 2. Go to https://share.streamlit.io -> *Create app* -> pick the repo, branch `main`, main file `app.py`,
