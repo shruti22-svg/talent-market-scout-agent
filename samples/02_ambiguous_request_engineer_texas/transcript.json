@@ -1,0 +1,40 @@
+{
+  "request": "Engineer, Texas",
+  "thread_id": "bc4d230a-d2b2-4ef9-b6e7-f45eab5ad450",
+  "pauses": [
+    {
+      "pause": {
+        "type": "clarify",
+        "questions": [
+          "What specific type of engineer are you looking to hire (e.g., Software Engineer, Civil Engineer)?",
+          "Which city or specific area in Texas should we target for the search?"
+        ]
+      },
+      "resume_value": [
+        "Software engineer",
+        "Austin"
+      ]
+    },
+    {
+      "pause": {
+        "type": "review_plan",
+        "plan": {
+          "titles": [
+            "Software Engineer",
+            "Software Developer",
+            "Full Stack Engineer",
+            "Backend Engineer"
+          ],
+          "location": "Austin",
+          "country_code": "us",
+          "max_days_old": 30,
+          "target_postings": 150,
+          "rationale": "Searching for software engineering roles in Austin across common job title variants to capture a comprehensive talent market overview."
+        }
+      },
+      "resume_value": {
+        "action": "approve"
+      }
+    }
+  ]
+}

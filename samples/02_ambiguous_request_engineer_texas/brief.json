@@ -1,0 +1,267 @@
+{
+  "status": "complete",
+  "request": "Engineer, Texas",
+  "role": "Software Engineer",
+  "location": "Austin",
+  "generated_at": "2026-12-13 08:04 UTC",
+  "data_mode": "live",
+  "data_sources": [
+    {
+      "title": "Software Engineer",
+      "provider": "adzuna",
+      "cached": false,
+      "retrieved_at": "2026-12-13 08:04 UTC",
+      "returned": 100,
+      "total_reported": 403,
+      "errors": []
+    },
+    {
+      "title": "Software Developer",
+      "provider": "adzuna",
+      "cached": false,
+      "retrieved_at": "2026-12-13 08:04 UTC",
+      "returned": 70,
+      "total_reported": 70,
+      "errors": []
+    },
+    {
+      "title": "Full Stack Engineer",
+      "provider": "adzuna",
+      "cached": false,
+      "retrieved_at": "2026-12-13 08:04 UTC",
+      "returned": 47,
+      "total_reported": 47,
+      "errors": []
+    },
+    {
+      "title": "Backend Engineer",
+      "provider": "adzuna",
+      "cached": false,
+      "retrieved_at": "2026-12-13 08:04 UTC",
+      "returned": 15,
+      "total_reported": 15,
+      "errors": []
+    }
+  ],
+  "summary": "The talent market for Software Engineer roles in Austin shows steady demand with 206 postings analyzed across 117 distinct employers. Salary disclosure is relatively low at 20.9 percent, but available data indicates competitive compensation levels.",
+  "insights": [
+    {
+      "dimension": "demand",
+      "finding": "Demand is active with 206 postings analyzed from 117 distinct employers.",
+      "confidence": "High",
+      "evidence_count": 206
+    },
+    {
+      "dimension": "compensation",
+      "finding": "Salary data is disclosed in 43 postings, providing a baseline for pay expectations.",
+      "confidence": "Medium",
+      "evidence_count": 43
+    },
+    {
+      "dimension": "skills",
+      "finding": "Java is the most frequently requested skill, appearing in 16 postings.",
+      "confidence": "Medium",
+      "evidence_count": 16
+    },
+    {
+      "dimension": "skills",
+      "finding": "Problem Solving is valued, appearing in 11 postings.",
+      "confidence": "Medium",
+      "evidence_count": 11
+    }
+  ],
+  "recommendations": {
+    "job_title": "Software Engineer",
+    "salary_band": "$126,975 - $171,675",
+    "top_skills": [
+      "Java",
+      "Problem Solving",
+      "Full-Stack Development",
+      "Python",
+      "AI",
+      "REST APIs"
+    ]
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "reason": "Many employers are actively hiring for this profile, requiring competitive pay and clear job descriptions to attract top talent."
+  },
+  "outlook_confidence": "High",
+  "market_stats": {
+    "demand": {
+      "postings_analysed": 206,
+      "total_reported_by_api": 403,
+      "posted_last_7_days": 102,
+      "posted_last_30_days": 206,
+      "median_age_days": 8.0,
+      "distinct_employers": 117,
+      "top_employers": [
+        {
+          "name": "Elastic",
+          "postings": 12
+        },
+        {
+          "name": "Oracle",
+          "postings": 11
+        },
+        {
+          "name": "Charles Schwab",
+          "postings": 10
+        },
+        {
+          "name": "Amazon",
+          "postings": 9
+        },
+        {
+          "name": "Oracle Corporation",
+          "postings": 8
+        },
+        {
+          "name": "Capital One",
+          "postings": 6
+        },
+        {
+          "name": "Emerson",
+          "postings": 4
+        },
+        {
+          "name": "Lumen",
+          "postings": 4
+        },
+        {
+          "name": "Visa",
+          "postings": 4
+        },
+        {
+          "name": "IBM",
+          "postings": 3
+        }
+      ],
+      "by_source": {
+        "adzuna": 206
+      }
+    },
+    "salary": {
+      "currency": "USD",
+      "period": "year",
+      "disclosed_count": 43,
+      "total_postings": 206,
+      "disclosure_pct": 20.9,
+      "median": 169050,
+      "p25": 126975,
+      "p75": 171675,
+      "min": 24000,
+      "max": 520000,
+      "currencies_seen": [
+        "USD"
+      ]
+    },
+    "top_skills": [
+      {
+        "skill": "Java",
+        "postings": 16,
+        "pct": 7.8
+      },
+      {
+        "skill": "Problem Solving",
+        "postings": 11,
+        "pct": 5.3
+      },
+      {
+        "skill": "Full-Stack Development",
+        "postings": 9,
+        "pct": 4.4
+      },
+      {
+        "skill": "Python",
+        "postings": 8,
+        "pct": 3.9
+      },
+      {
+        "skill": "AI",
+        "postings": 8,
+        "pct": 3.9
+      },
+      {
+        "skill": "REST APIs",
+        "postings": 7,
+        "pct": 3.4
+      },
+      {
+        "skill": ".NET",
+        "postings": 7,
+        "pct": 3.4
+      },
+      {
+        "skill": "Software Architecture",
+        "postings": 6,
+        "pct": 2.9
+      },
+      {
+        "skill": "Cloud",
+        "postings": 6,
+        "pct": 2.9
+      },
+      {
+        "skill": "Security",
+        "postings": 5,
+        "pct": 2.4
+      },
+      {
+        "skill": "Automation",
+        "postings": 5,
+        "pct": 2.4
+      },
+      {
+        "skill": "Software Engineering",
+        "postings": 5,
+        "pct": 2.4
+      },
+      {
+        "skill": "Backend",
+        "postings": 5,
+        "pct": 2.4
+      },
+      {
+        "skill": "C++",
+        "postings": 4,
+        "pct": 1.9
+      },
+      {
+        "skill": "Networking",
+        "postings": 4,
+        "pct": 1.9
+      }
+    ]
+  },
+  "run_notes": {
+    "questions_and_answers": [
+      {
+        "question": "What specific type of engineer are you looking to hire (e.g., Software Engineer, Civil Engineer)?",
+        "answer": "Software engineer"
+      },
+      {
+        "question": "Which city or specific area in Texas should we target for the search?",
+        "answer": "Austin"
+      }
+    ],
+    "postings_analysed": 206,
+    "assumptions": [],
+    "execution_notes": [
+      "intake: gemini (gemini-3.5-flash-lite)",
+      "intake: gemini (gemini-3.5-flash-lite)",
+      "plan: gemini (gemini-3.5-flash-lite)",
+      "review_plan: user approved the plan",
+      "fetch: gemini (gemini-3.5-flash-lite)",
+      "collect: 232 fetched, 7 irrelevant removed, 19 duplicates/overflow removed, 206 kept",
+      "stats: 206 postings; salary disclosed in 43",
+      "batch 0: 40 postings via gemini",
+      "batch 1: 40 postings via gemini",
+      "batch 2: 40 postings via gemini",
+      "batch 3: 40 postings via gemini",
+      "batch 4: 40 postings via gemini",
+      "batch 5: 6 postings via gemini",
+      "brief: gemini (gemini-3.5-flash-lite)"
+    ]
+  }
+}

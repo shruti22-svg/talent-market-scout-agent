@@ -1,0 +1,252 @@
+{
+  "status": "complete",
+  "request": "Data Analyst, Bangalore",
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "generated_at": "2026-12-13 08:03 UTC",
+  "data_mode": "live",
+  "data_sources": [
+    {
+      "title": "Data Analyst",
+      "provider": "adzuna",
+      "cached": true,
+      "retrieved_at": "2026-12-13 07:49 UTC",
+      "returned": 63,
+      "total_reported": 63,
+      "errors": []
+    },
+    {
+      "title": "Business Data Analyst",
+      "provider": "adzuna",
+      "cached": true,
+      "retrieved_at": "2026-12-13 07:49 UTC",
+      "returned": 2,
+      "total_reported": 2,
+      "errors": []
+    },
+    {
+      "title": "Data Analytics Specialist",
+      "provider": "adzuna",
+      "cached": true,
+      "retrieved_at": "2026-12-13 07:49 UTC",
+      "returned": 1,
+      "total_reported": 1,
+      "errors": []
+    },
+    {
+      "title": "Junior Data Analyst",
+      "provider": "adzuna",
+      "cached": false,
+      "retrieved_at": "2026-12-13 08:02 UTC",
+      "returned": 0,
+      "total_reported": 0,
+      "errors": []
+    }
+  ],
+  "summary": "The talent market for Data Analyst roles in Bangalore shows moderate demand across 63 analyzed postings from 56 distinct employers. Salary disclosure is low at only 7.9 percent.",
+  "insights": [
+    {
+      "dimension": "demand",
+      "finding": "Demand is supported by 63 postings analyzed across 56 distinct employers.",
+      "confidence": "High",
+      "evidence_count": 63
+    },
+    {
+      "dimension": "compensation",
+      "finding": "Only 5 out of 63 postings disclosed salary details, indicating low pay transparency.",
+      "confidence": "Low",
+      "evidence_count": 5
+    },
+    {
+      "dimension": "skills",
+      "finding": "Data Analytics is the leading required skill, appearing in 7 postings.",
+      "confidence": "Low",
+      "evidence_count": 7
+    },
+    {
+      "dimension": "skills",
+      "finding": "SQL and Business Intelligence are tied as key technical requirements, each appearing in 5 postings.",
+      "confidence": "Low",
+      "evidence_count": 5
+    }
+  ],
+  "recommendations": {
+    "job_title": "Data Analyst",
+    "salary_band": "INR 1,100,000 - 1,600,000 (Note: Salary disclosure is low with only 5 reporting postings)",
+    "top_skills": [
+      "Data Analytics",
+      "SQL",
+      "Business Intelligence",
+      "Data Governance",
+      "Data Management"
+    ]
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "reason": "Multiple distinct employers are competing for talent while salary disclosure remains low, requiring competitive offers and clear job descriptions."
+  },
+  "outlook_confidence": "High",
+  "market_stats": {
+    "demand": {
+      "postings_analysed": 63,
+      "total_reported_by_api": 63,
+      "posted_last_7_days": 24,
+      "posted_last_30_days": 63,
+      "median_age_days": 9,
+      "distinct_employers": 56,
+      "top_employers": [
+        {
+          "name": "Eurofins GSC IT DC",
+          "postings": 3
+        },
+        {
+          "name": "Smiths Detection",
+          "postings": 2
+        },
+        {
+          "name": "Target",
+          "postings": 2
+        },
+        {
+          "name": "Euromonitor",
+          "postings": 2
+        },
+        {
+          "name": "JPMorganChase",
+          "postings": 2
+        },
+        {
+          "name": "BlackRock",
+          "postings": 2
+        },
+        {
+          "name": "Time Hack Consulting",
+          "postings": 1
+        },
+        {
+          "name": "Fam",
+          "postings": 1
+        },
+        {
+          "name": "Aditi Tech Consulting Private Limited",
+          "postings": 1
+        },
+        {
+          "name": "Gururo",
+          "postings": 1
+        }
+      ],
+      "by_source": {
+        "adzuna": 63
+      }
+    },
+    "salary": {
+      "currency": "INR",
+      "period": "year",
+      "disclosed_count": 5,
+      "total_postings": 63,
+      "disclosure_pct": 7.9,
+      "median": 1450000,
+      "p25": 1100000,
+      "p75": 1600000,
+      "min": 600000,
+      "max": 1950000,
+      "currencies_seen": [
+        "INR"
+      ]
+    },
+    "top_skills": [
+      {
+        "skill": "Data Analytics",
+        "postings": 7,
+        "pct": 11.1
+      },
+      {
+        "skill": "SQL",
+        "postings": 5,
+        "pct": 7.9
+      },
+      {
+        "skill": "Business Intelligence",
+        "postings": 5,
+        "pct": 7.9
+      },
+      {
+        "skill": "Data Governance",
+        "postings": 4,
+        "pct": 6.3
+      },
+      {
+        "skill": "Data Management",
+        "postings": 4,
+        "pct": 6.3
+      },
+      {
+        "skill": "ETL",
+        "postings": 3,
+        "pct": 4.8
+      },
+      {
+        "skill": "AI",
+        "postings": 3,
+        "pct": 4.8
+      },
+      {
+        "skill": "Data Science",
+        "postings": 3,
+        "pct": 4.8
+      },
+      {
+        "skill": "Power BI",
+        "postings": 2,
+        "pct": 3.2
+      },
+      {
+        "skill": "Data Modeling",
+        "postings": 2,
+        "pct": 3.2
+      },
+      {
+        "skill": "Intelligent Automation",
+        "postings": 2,
+        "pct": 3.2
+      },
+      {
+        "skill": "Application Development",
+        "postings": 2,
+        "pct": 3.2
+      },
+      {
+        "skill": "Artificial Intelligence",
+        "postings": 2,
+        "pct": 3.2
+      },
+      {
+        "skill": "Python",
+        "postings": 2,
+        "pct": 3.2
+      },
+      {
+        "skill": "Business Analysis",
+        "postings": 2,
+        "pct": 3.2
+      }
+    ]
+  },
+  "run_notes": {
+    "questions_and_answers": [],
+    "postings_analysed": 63,
+    "assumptions": [],
+    "execution_notes": [
+      "intake: gemini (gemini-3.5-flash-lite)",
+      "plan: gemini (gemini-3.5-flash-lite)",
+      "review_plan: user approved the plan",
+      "fetch: gemini (gemini-3.5-flash-lite)",
+      "collect: 66 fetched, 0 irrelevant removed, 3 duplicates/overflow removed, 63 kept",
+      "stats: 63 postings; salary disclosed in 5",
+      "batch 0: 40 postings via gemini",
+      "batch 1: 23 postings via gemini",
+      "brief: gemini (gemini-3.5-flash-lite)"
+    ]
+  }
+}

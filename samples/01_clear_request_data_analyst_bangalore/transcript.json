@@ -1,0 +1,27 @@
+{
+  "request": "Data Analyst, Bangalore",
+  "thread_id": "103c48cb-2f0c-4480-84a2-d4227d3c6da2",
+  "pauses": [
+    {
+      "pause": {
+        "type": "review_plan",
+        "plan": {
+          "titles": [
+            "Data Analyst",
+            "Business Data Analyst",
+            "Data Analytics Specialist",
+            "Junior Data Analyst"
+          ],
+          "location": "Bangalore",
+          "country_code": "in",
+          "max_days_old": 30,
+          "target_postings": 150,
+          "rationale": "Searching for Data Analyst and common alternative titles in Bangalore to gather a comprehensive talent market dataset from recent postings."
+        }
+      },
+      "resume_value": {
+        "action": "approve"
+      }
+    }
+  ]
+}
