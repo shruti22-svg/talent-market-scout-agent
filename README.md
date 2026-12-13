@@ -17,8 +17,8 @@ how many jobs are open, what they pay, which skills employers want, and how hard
 Requires Python 3.11+ (tested on 3.11).
 
 ```bash
-git clone https://github.com/shruti22-svg/joveo.git
-cd joveo
+git clone https://github.com/shruti22-svg/talent-market-scout-agent.git
+cd talent-market-scout-agent
 python3 -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env        # then paste your own keys into .env (see "API keys")
