@@ -163,6 +163,20 @@ def annual_salary(p: dict, target_currency: str):
     return yearly
 
 
+MIN_SALARY_SAMPLE = 10  # same cut-off as Medium confidence: below this, a few jobs decide the median
+
+
+def salary_is_reliable(salary: dict) -> bool:
+    """Only show a median or suggest a pay band when enough postings disclose pay."""
+    return salary["disclosed_count"] >= MIN_SALARY_SAMPLE
+
+
+def thin_salary_note(salary: dict) -> str:
+    n = salary["disclosed_count"]
+    return (f"Only {n} of {salary['total_postings']} postings disclose{'s' if n == 1 else ''} pay. "
+            f"At least {MIN_SALARY_SAMPLE} are needed for a reliable median.")
+
+
 def salary_stats(postings: list[dict], currency: str) -> dict:
     values = sorted(v for v in (annual_salary(p, currency) for p in postings) if v is not None)
     n, total = len(values), len(postings)

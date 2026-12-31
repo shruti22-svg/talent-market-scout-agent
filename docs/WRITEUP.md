@@ -27,8 +27,8 @@ restarts (tested by rebuilding the graph on the same SQLite file).
 
 **Failure modes (honest).** (1) Adzuna returns ~500-character description snippets, so skill counts are lower
 bounds and sometimes include generic terms ("AI", "Reporting"); demand and pay are unaffected. (2) Salary
-disclosure is low (9.5% in the Bangalore sample), so medians can rest on a handful of postings - the brief tags
-these Low/Medium. (3) When a provider omits the pay period I infer it from magnitude; my first version misread
+disclosure is low (9.5% in the Bangalore sample), so the median and pay band are
+hidden when fewer than 10 postings disclose pay. (3) When a provider omits the pay period I infer it from magnitude; my first version misread
 INR annual salaries as monthly (found in a live run and fixed with per-currency cut-offs) - edge cases remain.
 (4) Broadening may add adjacent titles (e.g. "Application Engineer"), slightly changing the population; the
 run notes list every searched title. (5) The LLM chooses tool arguments and once asked for fewer results than

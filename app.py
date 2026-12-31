@@ -14,7 +14,8 @@ import pandas as pd
 import streamlit as st
 from langgraph.types import Command
 
-from scout import config, storage
+from scout import config, evaluation, storage
+from scout.analysis import salary_is_reliable, thin_salary_note
 from scout.graph import build_graph, open_persistence
 from scout.llm import LLMUnavailable
 from scout.report import to_markdown
@@ -209,14 +210,16 @@ def show_brief(b: dict):
     st.write(outlook["reason"])
     st.write(b["summary"])
 
+    pay_ok = salary_is_reliable(sal)
     m = st.columns(5)
     m[0].metric("Postings analysed", dem["postings_analysed"])
-    m[1].metric("API total", dem["total_reported_by_api"],
-                help="Largest total count the jobs API reported for a single searched title (all open matches, "
-                     "not only the ones fetched).")
+    m[1].metric("Most for one title", dem["total_reported_by_api"],
+                help="The most open matches the jobs API reported for ONE searched title. 'Postings analysed' "
+                     "combines several titles without duplicates, so it can be higher than this number.")
     m[2].metric("Last 7 days", dem["posted_last_7_days"], help="Analysed postings created in the last 7 days")
     m[3].metric("Pay disclosed", f"{sal['disclosure_pct']}%", help=f"{sal['disclosed_count']} postings disclose pay")
-    m[4].metric(f"Median {sal['currency']}/yr", f"{sal['median']:,}" if sal["median"] else "n/a")
+    m[4].metric(f"Median {sal['currency']}/yr", f"{sal['median']:,}" if pay_ok else "Too few",
+                help=None if pay_ok else thin_salary_note(sal))
 
     c1, c2 = st.columns(2)
     with c1:
@@ -225,7 +228,7 @@ def show_brief(b: dict):
         bar_chart(stats["top_skills"], "skill", "postings", "Most requested skills (once per posting)")
 
     st.subheader("Compensation")
-    if sal["median"]:
+    if pay_ok:
         s = st.columns(4)
         s[0].metric("25th percentile", f"{sal['p25']:,}")
         s[1].metric("Median", f"{sal['median']:,}")
@@ -234,7 +237,7 @@ def show_brief(b: dict):
         st.caption(f"Yearly {sal['currency']}; middle 50% = 25th-75th percentile. Based on {sal['disclosed_count']} "
                    f"postings that disclose pay (provider estimates excluded; hourly/monthly pay annualised).")
     else:
-        st.write("Not enough disclosed salaries to report pay.")
+        st.warning("Median pay is not shown. " + thin_salary_note(sal))
 
     st.subheader("Insights")
     badge = {"High": "🟢 High", "Medium": "🟡 Medium", "Low": "⚪ Low"}
@@ -268,6 +271,41 @@ def show_brief(b: dict):
     d3.button("➕ Start a new analysis", on_click=new_analysis, use_container_width=True)
 
 
+def accuracy_check(values: dict):
+    """Lets a human measure how correctly the AI read the skills in THIS run."""
+    with st.expander("🎯 Check the AI's accuracy (label by hand, then score)"):
+        sample = evaluation.sample_postings(values.get("postings", []))
+        st.markdown(f"""
+1. Download both files. Do not open the AI answers yet, so they cannot influence you.
+2. In the sheet, read each posting and type its skills in `correct_skills`, separated by commas.
+   Type `none` if a posting names no skills. Leave a cell empty to skip it.
+3. Save it as CSV and upload both files below. This sheet has {len(sample)} postings.""")
+        c1, c2 = st.columns(2)
+        c1.download_button("⬇️ 1. Labelling sheet (CSV)", evaluation.labelling_sheet(sample).encode("utf-8-sig"),
+                           "labelling_sheet.csv", "text/csv", use_container_width=True)
+        c2.download_button("⬇️ 2. AI answers (JSON)",
+                           json.dumps(evaluation.ai_answers(sample, values.get("batch_results", [])), indent=2),
+                           "ai_answers.json", "application/json", use_container_width=True)
+        labels = c1.file_uploader("Your filled sheet", type="csv")
+        answers = c2.file_uploader("AI answers from the same run", type="json")
+        if not (labels and answers):
+            return
+        try:
+            r = evaluation.score(evaluation.read_labels(labels.getvalue()), json.loads(answers.getvalue()))
+        except (ValueError, AttributeError, TypeError) as e:
+            st.error(f"Could not score these files. {e}")
+            return
+        st.markdown(f"**Scored on {r['postings_scored']} hand-labelled postings**")
+        st.dataframe(pd.DataFrame([
+            {"method": name, "precision %": m["precision"], "recall %": m["recall"], "F1 %": m["f1"],
+             "right": m["right"], "extra": m["extra"], "missed": m["missed"]}
+            for name, m in (("AI model", r["ai"]), ("Keyword search (baseline)", r["keyword_baseline"]))]),
+            use_container_width=True, hide_index=True)
+        if r["mistakes"]:
+            st.caption("Where the AI was wrong")
+            st.dataframe(pd.DataFrame(r["mistakes"]), use_container_width=True, hide_index=True)
+
+
 with tab_scout:
     if ss.error:
         st.error(ss.error)
@@ -285,6 +323,8 @@ with tab_scout:
                 plan_form(pause["plan"])
         elif values.get("brief"):
             show_brief(values["brief"])
+            if values.get("postings") and values.get("data_mode") != "simulated":
+                accuracy_check(values)
         elif snapshot.next:  # stopped mid-run (error or browser refresh): resume from checkpoint
             st.warning("This run stopped before finishing. Its progress is saved in the checkpoint.")
             if st.button("🔁 Retry last step", type="primary"):

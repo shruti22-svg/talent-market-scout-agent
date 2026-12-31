@@ -1,7 +1,7 @@
 """Unit tests for the deterministic analysis (every number in the brief comes from here)."""
 from scout.analysis import (annual_salary, cap_confidence, clean_text, confidence_for, count_skills, dedupe,
                             demand_stats, guess_period, is_relevant, keyword_skills, normalize_skill,
-                            parse_salary_text, salary_stats)
+                            parse_salary_text, salary_is_reliable, salary_stats, thin_salary_note)
 
 
 def P(i, title="Data Analyst", company="Acme", location="Bangalore", **kw):
@@ -116,3 +116,11 @@ def test_confidence_rules_and_cap():
 def test_clean_text_strips_html_and_truncates():
     assert clean_text("<b>Hi</b>\x00 there", 100) == "Hi there"
     assert len(clean_text("x" * 1000)) == 600
+
+
+def test_median_needs_ten_disclosed_salaries():
+    def stats(n):
+        paid = [P(i, salary_min=50000, salary_max=50000, salary_currency="USD", salary_period="year") for i in range(n)]
+        return salary_stats(paid + [P(99)], "USD")
+    assert not salary_is_reliable(stats(9)) and salary_is_reliable(stats(10))
+    assert "Only 4 of 5 postings disclose pay" in thin_salary_note(stats(4))

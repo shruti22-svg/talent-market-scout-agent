@@ -21,7 +21,9 @@ from pydantic import ValidationError
 from scout import config as cfg
 from scout import mock_llm
 from scout.analysis import (COUNTRY_CURRENCY, cap_confidence, confidence_for, count_skills, dedupe,
-                            demand_stats, is_relevant, keyword_skills, salary_stats)
+                            demand_stats, is_relevant, keyword_skills, salary_is_reliable, salary_stats,
+                            thin_salary_note)
+from scout.evaluation import TEXT_LIMIT
 from scout.llm import LLMUnavailable, call_structured, call_with_tools, model_name
 from scout.report import template_draft
 from scout.schemas import BatchSkills, BriefDraft, IntakeResult, MarketBrief, RunNotes, SearchPlan
@@ -266,7 +268,7 @@ def route_to_batches(state: ScoutState):
     postings = state.get("postings", [])
     if not postings:
         return "write_brief"
-    slim = [{"id": p["id"], "title": p["title"], "description": p["description"][:400]} for p in postings]
+    slim = [{"id": p["id"], "title": p["title"], "description": p["description"][:TEXT_LIMIT]} for p in postings]
     size = cfg.BATCH_SIZE
     return [Send("analyse_batch", {"batch": slim[i:i + size], "batch_index": i // size,
                                    "data_mode": state.get("data_mode")})
@@ -331,6 +333,8 @@ salary band (use p25-p75 if available, else say data is insufficient) and 3-6 to
 
 def write_brief(state: ScoutState, config: RunnableConfig, *, store: BaseStore):
     stats, notes = state["stats"], []
+    salary = stats["salary"]
+    pay_ok = salary_is_reliable(salary)
     n = stats["demand"]["postings_analysed"]
     role, location = state.get("role") or "", state.get("location") or ""
     sources = state.get("sources", [])
@@ -347,7 +351,11 @@ def write_brief(state: ScoutState, config: RunnableConfig, *, store: BaseStore):
             draft.recommendations.top_skills = ["n/a"]
     else:
         facts = {"role": role, "location": location, "country": state.get("country_code"),
-                 "seniority": state.get("seniority"), "stats": stats,
+                 "seniority": state.get("seniority"),
+                 # A median from a few jobs is withheld, so the model cannot quote it.
+                 "stats": stats if pay_ok else {**stats, "salary": {
+                     **{k: v for k, v in salary.items() if k not in ("median", "p25", "p75", "min", "max")},
+                     "note": thin_salary_note(salary)}},
                  "search_broadened_times": state.get("broaden_count", 0)}
         try:
             draft, provider, extra = call_structured(
@@ -361,9 +369,14 @@ def write_brief(state: ScoutState, config: RunnableConfig, *, store: BaseStore):
     # Evidence-backed confidence: cap each tag by the evidence rule (see analysis.confidence_for).
     top_skill = stats["top_skills"][0]["postings"] if stats["top_skills"] else 0
     for ins in draft.insights:
-        limit = top_skill if ins.dimension == "skills" else n  # a skill finding can't exceed the top skill's count
+        # A skill finding can't exceed the top skill's count, or a pay finding the postings that disclose pay.
+        limit = {"skills": top_skill, "compensation": salary["disclosed_count"]}.get(ins.dimension, n)
         ins.evidence_count = min(ins.evidence_count, limit, n)
         ins.confidence = cap_confidence(ins.confidence, ins.evidence_count, n)
+
+    if n and not pay_ok:  # enforced in code, not left to the model
+        draft.recommendations.salary_band = "Insufficient data. " + thin_salary_note(salary)
+        notes.append(f"brief: median pay hidden - {thin_salary_note(salary)}")
 
     all_notes = state.get("notes", []) + notes
     if state.get("broaden_count"):

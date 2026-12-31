@@ -115,6 +115,7 @@ run_cli.py          Command-line runner, used to create samples/
 scout/
   config.py         All settings from environment variables, execution modes
   state.py          Typed graph state (TypedDict), field by field
+  evaluation.py     Skill accuracy check: labelling sheet, precision / recall / F1, keyword baseline
   schemas.py        Pydantic models: LLM outputs + the final MarketBrief
   graph.py          Nodes, routing functions, prompts, graph assembly, persistence
   tools.py          The @tool search_jobs bound to the LLM
@@ -125,7 +126,7 @@ scout/
   report.py         Markdown rendering + no-LLM template brief
   mock_llm.py       SIMULATED LLM for tests / offline demo
   mock_data.py      SIMULATED postings for tests / offline demo
-tests/              55 pytest tests (mocked)
+tests/              62 pytest tests (mocked)
 samples/            Two genuine live runs (JSON + Markdown + transcript)
 docs/               One-page technical write-up
 ```
@@ -151,6 +152,19 @@ does not state the period it is inferred from magnitude with per-currency cut-of
 ₹50,000 is monthly; £500 is a day rate). Adzuna's *predicted* salaries are excluded from "disclosed".
 Pay is reported in the user's currency (remembered across runs) or the country's currency; conversions use an
 approximate reference FX table and are flagged in the run notes. Implausible values (<$1k or >$2M a year) are dropped.
+
+## Measuring the AI's accuracy
+
+After a live run, open **Check the AI's accuracy** under the brief. It samples up to 50 postings (fixed seed), and gives
+a sheet to label by hand plus the AI's answers in a separate file, so the labels stay unbiased. Uploading both gives:
+
+- **Precision:** of the skills the AI listed, how many were right.
+- **Recall:** of the skills really in the posting, how many the AI found.
+- **F1:** one number that balances the two.
+- The same scores for plain keyword search, to show whether the AI is actually better than a simple method.
+
+The sheet shows exactly the text the AI reads (title + first 400 characters), and both sides use the same skill
+normalisation, so "Postgres" and "PostgreSQL" count as a match.
 
 ## Execution modes
 
@@ -197,12 +211,13 @@ Each browser session still has its own thread, so concurrent users never see eac
 
 - **Adzuna returns description snippets (~500 characters), not full job ads**, so skill counts are lower bounds and
   can include generic terms. Demand and salary numbers are unaffected.
-- Salary disclosure is often low (10-25% in our runs); medians from fewer than 10 disclosed postings are tagged Low/Medium.
+- Salary disclosure is often low. When fewer than 10 postings disclose pay, the median and pay band are hidden and the reason is shown.
 - Pay-period inference is heuristic when the provider does not state the period.
 - FX conversion uses fixed approximate rates (only applied when currencies differ).
 - Adzuna covers 19 countries; other countries need `JOOBLE_API_KEY` (the Jooble client is unit-tested with mocked responses but has not been run live, because no key was available).
 - Groq's free tier allows ~8k tokens/minute, so in Groq-only fallback a run takes 1-2 minutes and a skill batch may fall back to keyword extraction (noted in the brief).
-- `MAX_POSTINGS` (250) caps a run; the API's total count is reported separately.
+- `MAX_POSTINGS` (250) caps a run. "Most for one title" is the largest count the API reported for a single title;
+  postings analysed combine several titles without duplicates, so they can be higher.
 - Single-instance SQLite storage: fine for a demo, not for many concurrent servers.
 
 ## Troubleshooting

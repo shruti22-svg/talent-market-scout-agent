@@ -1,6 +1,6 @@
 """Report rendering: MarketBrief dict -> readable Markdown, plus a template brief used
 when there is no data or no LLM is available (built only from computed numbers)."""
-from scout.analysis import confidence_for
+from scout.analysis import confidence_for, salary_is_reliable, thin_salary_note
 from scout.schemas import BriefDraft, HiringOutlook, Insight, Recommendations
 
 
@@ -25,14 +25,14 @@ def template_draft(role: str, stats: dict, location: str, label: str = "") -> Br
                                                 "with a broader title or location (low confidence)."),
         )
     top = [x["skill"] for x in sk[:5]]
-    band = f"{_money(s['p25'], s['currency'])} - {_money(s['p75'], s['currency'])} per year" if s["p25"] \
-        else "Insufficient disclosed salary data"
+    band = f"{_money(s['p25'], s['currency'])} - {_money(s['p75'], s['currency'])} per year" \
+        if salary_is_reliable(s) else "Insufficient data. " + thin_salary_note(s)
     employers = ", ".join(e["name"] for e in d["top_employers"][:3]) or "n/a"
     insights = [
         Insight(dimension="demand", finding=f"{n} postings analysed; {d['posted_last_7_days']} posted in the last "
                 f"7 days. Top employers: {employers}.", confidence=confidence_for(n, n), evidence_count=n),
         Insight(dimension="compensation", finding=f"{s['disclosure_pct']}% of postings disclose pay; median "
-                f"{_money(s['median'], s['currency'])} per year.",
+                f"{_money(s['median'], s['currency'])} per year." if salary_is_reliable(s) else thin_salary_note(s),
                 confidence=confidence_for(s["disclosed_count"], n), evidence_count=s["disclosed_count"]),
     ]
     if sk:
@@ -72,7 +72,8 @@ def to_markdown(b: dict) -> str:
               f"- **Lead the JD with:** {', '.join(r['top_skills'])}", "",
               "## Demand & volume",
               f"- Postings analysed (after dedupe): **{d['postings_analysed']}**",
-              f"- Total matching postings reported by the jobs API: {d['total_reported_by_api']}",
+              f"- Most matches the jobs API reported for one job title: {d['total_reported_by_api']} "
+              "(the analysed postings combine several titles, so they can be higher)",
               f"- Posted in last 7 days: {d['posted_last_7_days']} · last 30 days: {d['posted_last_30_days']}",
               f"- Distinct employers: {d['distinct_employers']}", "",
               "| Top employers | Postings |", "|---|---|"]
@@ -80,9 +81,10 @@ def to_markdown(b: dict) -> str:
     lines += ["", f"## Compensation (yearly, {sal['currency']})",
               f"- Salary disclosed in **{sal['disclosed_count']} of {sal['total_postings']}** postings "
               f"({sal['disclosure_pct']}%); provider estimates excluded",
-              f"- Median: {_money(sal['median'], sal['currency'])}",
-              f"- Middle 50%: {_money(sal['p25'], sal['currency'])} - {_money(sal['p75'], sal['currency'])}",
-              f"- Range: {_money(sal['min'], sal['currency'])} - {_money(sal['max'], sal['currency'])}", "",
+              *([f"- Median: {_money(sal['median'], sal['currency'])}",
+                 f"- Middle 50%: {_money(sal['p25'], sal['currency'])} - {_money(sal['p75'], sal['currency'])}",
+                 f"- Range: {_money(sal['min'], sal['currency'])} - {_money(sal['max'], sal['currency'])}"]
+                if salary_is_reliable(sal) else [f"- Median not shown. {thin_salary_note(sal)}"]), "",
               "## Most requested skills (counted once per posting)", "| Skill | Postings | Share |", "|---|---|---|"]
     lines += [f"| {x['skill']} | {x['postings']} | {x['pct']}% |" for x in skills]
     rn = b["run_notes"]
